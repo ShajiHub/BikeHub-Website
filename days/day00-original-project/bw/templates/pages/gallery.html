@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<main>
+<!-- Bike grid collection -->
+<div id="galleryContainer">
+    <div class="header" id="myHeader">
+       
+        <div class="galleryTitle">Check for your favourite bikes from our customers!!!</div>
+        <button class="btngrid" onclick="one()">Press to see full-width images </button>
+        <button class="btngrid" onclick="two()">Press to see Two Grid Images</button>
+        <button class="btngrid active" onclick="four()">Press to see Four Grid Images</button>
+    </div>
+    <div class="row"> 
+        <div class="columnGallery">
+            {% load static %}
+            <a class="desc" href="kidsbike"><img src="{% static 'assets/gallery/1.jpg' %}" alt="galleryBikes" ></a>
+            {% load static %}
+            <a class="desc" href="womensbike"><img src="{% static 'assets/gallery/2.jpg' %}" alt="galleryBikes" ></a>
+            {% load static %}
+            <img src="{% static 'assets/gallery/3.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/4.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/5.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/6.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/7.jpg' %}" alt="galleryBikes" >
+        </div>
+        <div class="columnGallery">
+            {% load static %}
+            <img src="{% static 'assets/gallery/8.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/9.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/10.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/11.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/12.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/13.jpg' %}" alt="galleryBikes" >
+        </div>  
+        <div class="columnGallery">
+            {% load static %}
+            <img src="{% static 'assets/gallery/14.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/15.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/16.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/17.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/18.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/19.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/15.jpg' %}" alt="galleryBikes" >
+        </div>
+        <div class="columnGallery">
+            {% load static %}
+            <img src="{% static 'assets/gallery/20.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/21.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/22.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/23.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/24.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/25.jpg' %}" alt="galleryBikes" >
+            {% load static %}
+            <img src="{% static 'assets/gallery/14.jpg' %}" alt="galleryBikes" >
+        </div>
+      </div>   
+        
+    
+</div>
+
+</main>
+
+{% endblock %}

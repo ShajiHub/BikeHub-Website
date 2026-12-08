@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<main>
+
+    
+
+    <div class="loginContainer">
+        <div class="d-left">
+           {% load static %}
+            <img src="{% static 'assets/mainPageImg.jpeg' %}" alt="MensBikes" >      
+        <div>
+    <div class="d-right">
+        <div class="items-center">
+            <h1 style="color: rgb(6, 128, 38); margin-left: 500px;">LOGIN</h1>
+                  
+             <form id="loginform" class="designform" action="/login" method="POST">
+               {% csrf_token %}
+               {{ loginForm }}
+               <input class="btn btn-success sub" type="submit" value = "Log In">
+               <p style="color: red; ">{{Error}}</p>
+             </form>
+        </div>
+    </div>
+    </div>
+
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<main>
+   
+    
+    <div class="contactContainer items-center">
+    
+    <h1>CONTACT US</h1>
+    <form id="contactform" class="designform" action="/contact" method="POST">
+        {% csrf_token %}
+        {{ contactForm }}
+        <input class="btn btn-success sub" type="submit" value = "Submit">
+        <p style="color: red">{{Error}}{{msg}}</p>
+    </form>
+</div>
+
+
+
+</main>
+
+{% endblock %}

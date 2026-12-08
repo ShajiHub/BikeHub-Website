@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike Site</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+ <nav class="siteNav">
+
+    <ul class="siteNav1">
+        <li><a class="ic-color active" href="{%url 'home'%}">Home</a></li>
+        <li><a class="ic-color" href="/shop">Shop</a></li>
+        <li><a class="ic-color" href="/gallery">Gallery</a></li>
+        <li><a class="ic-color" href="/about">About</a></li>
+        <li><a class="ic-color" href="/profile">Profile</a></li>
+        <li><a class="ic-color" href="/contact">Contact</a></li>
+
+        <li class="siteNavRight"><a class="ic-color" href="/cart"><span class="glyphicon glyphicon-shopping-cart ic-color"></span> Cart </a></li>
+        <li class="siteNavRight"><a class="ic-color" href="/signup"><span class="glyphicon glyphicon-user ic-color"></span> Sign Up</a></li>
+        <li class="siteNavRight"><a class="ic-color" href="/login"><span class="glyphicon glyphicon-log-in ic-color"></span> Login</a></li>
+        
+    </ul>
+
+  </nav>
+
+
+  {% block content %}
+  {% endblock %}
+
+
+  <footer class="footerColor">
+      <div>
+    <div class="container  footerColor">
+        <div class="card-body footerColor">
+                <p class="card-text footerColor"><strong class="card-text footerColor">STORE HOURS</strong></p>
+                <br>
+                <p class="card-text footerColor">Mon - Fri 11:30am to 7:00pm</p>
+                <p class="card-text footerColor">Sat: 10:00am to 5:00 pm</p>
+                <p class="card-text footerColor">Sun: CLOSED(gone riding)</p>
+        </div>
+    </div>
+            
+    <div class="container footerColor">
+        <p class="card-text footerColor"><strong class="card-text footerColor">SUPPORT</strong></p>
+            <div class="card-body footerColor">
+                <p class="card-text footerColor">Services</p>
+            </div>
+    </div>
+    <div class="container footerColor">
+        <p class="card-text footerColor"><strong class="card-text footerColor">LEGAL</strong></p>
+            <div class="card-body footerColor">
+                <p class="card-text footerColor">Services</p>
+            </div>
+    </div>
+    
+    <div class=" container footerColor iconStyle">
+       
+        {% load static %}
+        <a  class="footerColor " href=""><img class="footerColor icon" src="{% static 'assets/git.png' %}"  alt="Github icon"></a>
+        {% load static %}
+        <a class="footerColor " href=""><img class="footerColor icon" src="{% static 'assets/twitter.png' %}"  alt="Twitter icon"></a>
+    <div>
+    </div>
+   <div> <p id="crt" class="footerColor"> &copy; Copyright Shajitha - Python Final Project </p></div>
+  
+</footer>
+
+</body>
+{% load static %}
+<script src="{% static 'js/script.js' %}"></script>
+</html>
+

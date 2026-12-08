@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<main>
+   
+    <div class="shopContainer">
+
+        <div class="shopContainerList">
+            <a href="kidsbike">
+                {% load static %}
+                <img src="{% static 'assets/kids-bike.jpg' %}" alt="KidsBikes" >
+              </a>
+         
+            <div class="desc"> <a href="/kidsbike" >Kid's Bikes</a></div>
+        </div>
+
+        <div class="shopContainerList">
+            <a href="womensbike">
+                {% load static %}
+                <img src="{% static 'assets/women-bike.jpg' %}" alt="WomensBikes" >
+              </a>
+            
+            <div class="desc"> <a href="/womensbike" >Women's Bikes</a></div>
+        </div>
+
+        <div class="shopContainerList">
+            <a href="mensbike">
+                {% load static %}
+                <img src="{% static 'assets/mens-bike.jpg' %}" alt="MensBikes" >
+              </a>
+            <div class="desc"> <a href="/mensbike" >Men's Bikes</a></div>
+        </div>
+
+       <div class="shopContainerList">
+            <a href="sportsbike">
+                {% load static %}
+                <img src="{% static 'assets/sports-bike.jpeg' %}" alt="SportsBikes" >
+              </a>
+            
+            <div class="desc"> <a href="/sportsbike" >Sports Bikes</a></div>
+        </div>
+
+       <div class="shopContainerList">
+            <a href="accessories">
+                {% load static %}
+                <img src="{% static 'assets/cyan-bike.jpg' %}" alt="Cycling Accessories" >
+              </a>
+            <div class="desc"> <a href="/accessories" >Cycling Accessories</a></div>
+        </div>
+
+    </div>
+
+</main>
+
+{% endblock %}

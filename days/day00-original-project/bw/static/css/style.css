@@ -1,0 +1,809 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Glitch&display=swap');
+
+html,*{
+    background: #f9f9e3;
+}
+
+.siteNav{
+  height: 70px;
+
+}
+.siteNav1{
+    list-style-type: none;
+    overflow: hidden;
+    background-color: #333;
+}
+
+ul.siteNav1 li{
+    float:left;
+    
+}
+
+ul.siteNav1 li.siteNavRight {
+    float: right;
+}
+
+
+  .ic-color{
+    background-color: #f5d017;
+    color: #1d1710;
+    
+  }
+
+li a {
+    display: block;
+    background-color: #f5d017;
+    
+    text-align: center;
+    padding: 24px 16px;
+   
+  }
+
+  li a:hover {
+    list-style-type: none;
+    background-color: #a1adc7;
+    
+  }
+
+  li a {
+    text-decoration: none!important;
+  }
+  
+  .active {
+    list-style-type: none;
+    background-color: #879be1;
+  
+    
+  }
+
+
+  
+  /* main page design */
+.mainContainer{
+    height:1200px;
+    background: #0b0c0e;
+    overflow: hidden;
+  
+  
+  }
+
+  div.mainContainer div.mainDesign{
+   
+    float:left;
+    height:1200px;
+    background: #1d1710;
+    color: #f5d017;
+  
+  }
+  
+  div.mainContainer div.designleft{
+    /* background-image: url('../assets/mainPageImg.jpeg'); */
+    background-repeat: no-repeat;
+    background-color: #404b76;
+    background-size: cover;
+    background-size: 100% 100%;
+    
+    margin-top: 30px;
+    margin-left: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    height:960px;
+    width:50%;
+    box-shadow: 5px 5px 35px #77bccb;
+    box-shadow: inset 4px 3px 8px 55px #9e1e1e;
+    overflow: hidden;
+    border-left: 3px solid #3d6678;
+    border-right: 3px solid #f5d017;
+   
+  }
+  div.mainContainer div.designRight{
+    background-image: url('../assets/bike.jpg');
+    
+    background-repeat: no-repeat;
+    background-size: cover;
+  
+    margin-top: 30px;
+    margin-right: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-position-x: -10em;
+    float:right;
+    height:960px;
+    width:49%;
+    border-left: 3px solid #3d6678;
+    border-right: 3px solid #f5d017;
+    
+
+    box-shadow:   -5px 10px 35px #77bccb;
+    overflow: hidden;
+  
+   
+  }
+
+  /* ----------------- */
+/* siteTitle */
+
+.siteTitle h1 {
+  box-shadow: inset 4px 4px 4px 25px #404b76;;
+  margin-top: 28%;
+  padding-top: 40px;
+  padding-bottom: 50px;
+  text-align:center; 
+  font-size:100px; 
+  text-transform:uppercase; 
+  color:#920b0b;
+  background: #e9eeef;
+  letter-spacing:6px;
+  font-family: 'Permanent Marker', cursive;
+  font-family: 'Rubik Glitch', cursive;
+  font-weight:500;
+  
+}
+.siteTitle h1 span {
+  box-shadow: inset  4px 25px #ccf0cd;
+    color:#e91b41; 
+    background: #e9eeef;
+    font-size:16px; 
+    font-weight:400;
+    text-transform: uppercase; 
+    font-family:"Raleway", sans-serif; 
+    font-family: 'Gloria Hallelujah', cursive;
+    font-weight:500;
+    margin-left: 30px;
+    margin-right: 25px;
+    word-spacing:5px; 
+    letter-spacing:8px;
+     
+    display: grid;
+    grid-template-columns: 1fr max-content 1fr;
+    grid-template-rows: 20px 0;
+    grid-gap: 40px;
+    align-items: center;
+}
+
+.siteTitle h1 span:after,.siteTitle h1 span:before {
+  /* lines before and after h1 */
+    content: " ";
+    display: block;
+    border-bottom: 3px solid #3f74cf;
+    border-top: 3px solid #d91c1c;
+    height: 8px;
+    
+}
+/* ---------------shopTitle------------- */
+   .shopTitle h1 {
+    margin-top: 5%;
+    text-align: center;
+    color:#222; font-size:30px; font-weight:400;
+    text-transform: uppercase;
+    word-spacing: 1px; letter-spacing:2px; color:#c50000;
+  }
+  .shopTitle h1 span {
+    line-height:2em; 
+    padding-bottom:15px;
+    text-transform: none;
+    font-size:.7em;
+    font-weight: normal;
+    font-style: italic; 
+    font-family: "Playfair Display","Bookman",serif;
+    color:rgb(35, 100, 196); 
+    letter-spacing:-0.005em; 
+    word-spacing:1px;
+    letter-spacing:none;
+  }
+  .shopTitle h1:after, .shopTitle h1:before {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 45px;
+    height: 50px;
+    content: "";
+    right: 45px; 
+    margin:auto;
+  
+  }
+  .shopTitle h1:before { 
+ 
+    left:45px; width:90px;
+  }
+/* ------- */
+
+/* Shop Container */
+
+.shopContainer{
+  float: left;
+  padding: 0 6px;
+  background: #4f806f;
+  overflow:auto;
+  margin-bottom: 240px;
+}
+
+.shopContainerList{
+  float: left;
+ 
+  margin:20px 40px;
+  width:550px;
+  height:975px;
+  background-size: cover;
+ 
+  box-shadow: 5px 5px 35px #77bccb;
+  box-shadow: inset 4px 3px 8px 2px #9e1e1e;
+  overflow: hidden;
+  border-left: 3px solid #3d6678;
+  border-right: 3px solid #f5d017;
+  font-family: 'Permanent Marker', cursive;
+}
+
+.shopContainerList img{
+  width:650px;
+  height:900px;
+  box-shadow: inset 4px 3px 8px 2px #063727;
+  object-position: -80px 0px;
+}
+
+ div.desc {
+  padding: 15px;
+  
+  text-align: center;
+  color:#110f03;
+  font-size: xx-large;
+ 
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+  
+  box-shadow: inset 4px 3px 8px 2px #063727;
+  background: #121817;
+ 
+}
+div.desc:hover {
+  background: #256e62; 
+}
+.shopContainerList div.desc a{
+
+  text-decoration: none!important;
+  text-align: center;
+  color:#d6bd32;
+  
+}
+
+/* kidbike */
+.productcard {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  max-width: 450px;
+  float:left;
+  text-align: center;
+  font-family: arial;
+  margin: 50px 60px;
+  
+
+}
+
+.price {
+  color: grey;
+  font-size: 22px;
+}
+
+.productcard button {
+  border: none;
+  outline: 0;
+  padding: 12px;
+  color: white;
+  background-color: #000;
+  text-align: center;
+  cursor: pointer;
+  width: 100%;
+  font-size: 18px;
+}
+
+.productcard button:hover {
+  opacity: 0.7;
+}
+
+.productcard img{
+ 
+  width:450px;
+  height:520px;
+  box-shadow: inset 4px 3px 8px 2px #063727;
+}
+
+/* -------Gallery--------- */
+#galleryContainer{
+  background: #1b226e;
+}
+
+.galleryTitle{
+  font-family:"Raleway", sans-serif;
+  font-size: 35px;
+  background: #1b226e;
+  color:rgb(235, 227, 119);
+  width:100%;
+  height: 100px;
+  border-top: 3px solid #514c8d;
+  border-bottom: 4px solid #060814;
+ 
+  box-shadow: 5px 5px 35px #77bccb;
+  box-shadow: inset 4px 3px 3px 15px #433d91;
+  margin: 0;
+  padding-top: 25px;
+  
+}
+.header {
+  background: #01063b;
+  text-align: center;
+  padding: 32px;
+}
+
+.row {
+
+  display: -ms-flexbox; /* IE 10 */
+  display: flex;
+  -ms-flex-wrap: wrap; /* IE 10 */
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+
+/* Create two equal columns that sits next to each other */
+.columnGallery {
+  background: #666ec6;
+  -ms-flex: 25%; /* IE 10 */
+  flex: 25%;
+  padding: 0 4px;
+}
+
+.columnGallery img {
+  margin-top: 8px;
+  vertical-align: middle;
+  width: 100%;
+}
+
+/* Style the buttons */
+button.btngrid {
+  margin-top: 30px;
+  border: none;
+  outline: none;
+  padding: 10px 16px;
+  background-color: #f5d017;
+  color: rgb(133, 27, 27);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.btngrid:hover {
+  background-color: #ddd;
+}
+
+.btngrid.active {
+  background-color: #666;
+  color: white;
+}
+/* -------------- */
+
+/* ************************** */
+/* about us */
+.aboutus{
+  
+ 
+  background: #4f806f;
+  overflow: auto;
+
+  
+}
+.about{
+  text-align: center;
+  font-size: 55px;
+  font-weight: bolder;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-bottom: 20px;
+
+ }
+
+.caption{
+  font-size: 25px;
+  font-weight: bolder;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+.imageContainer {
+  /* margin-left:50%; */
+ 
+  /* background: #063727; */
+  position: relative;
+  text-align: center;
+  background: none;
+  
+}
+
+.imageContainer img{
+  margin-top: 40px;
+  height:800px;
+  width:auto;
+  background-size: cover;
+ 
+}
+
+.imageContainer1 img{
+  margin-top: 340px;
+  height:800px;
+  width:auto;
+  margin-bottom: 20px;
+
+}
+
+.TL{
+  position: absolute;
+  margin-left:50%;
+  top: 480px;
+  left: 40px;
+  background: none;
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+  color: #f5d017;
+  font-size: xx-large;
+}
+
+.TR {
+  position: absolute;
+  margin-right:50%;
+  top: 1550px;
+  right: -10px;
+  background: none;
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+  color: #f5d017;
+  font-size: xx-large;
+}
+
+div.leftImg{
+  float:left;
+
+  
+  width: 40%;
+  font-size:20px;
+  margin-right: 45%;
+  background: none;
+
+}
+div.leftImg img{
+  margin-top: 150px;
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+  box-shadow: 5px 5px 35px #77bccb;
+  box-shadow: inset 4px 3px 3px 15px #433d91;
+}
+div.rightImg Img{
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+  box-shadow: 5px 5px 35px #77bccb;
+  box-shadow: inset 4px 3px 3px 15px #433d91;
+}
+
+div.rightImg{
+  float:right;
+  
+ 
+  width: 40%;
+  background: none;
+  margin-right: 160px;
+}
+.leftMsg{
+  float:left;
+  margin-top: 250px;
+  width: 40%;
+  font-size:20px;
+  background: none;
+  margin-left: 100px;
+  color: #dce9a4;
+}
+.rightMsg{
+  float:right;
+  margin-top: -680px;
+  margin-right: 100px;
+  margin-bottom: 650px;
+  width: 40%;
+  font-size:20px;
+  background: none;
+  color: #dce9a4;
+  text-align: center;
+}
+.rightMsg p{
+  background: none;
+}
+.leftMsg p{
+  background: none;
+}
+
+/* ************************** */
+/* forms */
+.items-center{
+  font-family:monospace;
+  display: grid;
+  place-items:center;
+}
+
+.designform {
+  text-align: center;
+  width: 40%;
+  color: rgb(11, 74, 53);
+  background-color: rgb(183, 177, 169);
+  border-radius: .2em;
+  border-color: #000;
+  padding:2em ;
+  display:inline-box;
+}
+.designform input{
+  width:850px;
+  font-size:30px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  margin: 1em;
+  color: black;
+}
+.designform label{
+  width:850px;
+  font-size:20px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+ 
+  background: none;
+}
+.designform .sub{
+background-color: #920b0b;
+}
+
+/* ************** */
+
+/* login container */
+
+
+
+
+.d-left{
+  float: left;
+  width: 48%;
+  height:1000px;
+}
+.d-left img{
+  width:100%;
+  height:100%;
+}
+.d-right{
+  float:right;
+  margin-top: -850px;
+  margin-right: -400px;
+  margin-bottom: 550px;
+  width: 40%;
+  font-size:20px;
+  background: none;
+  color: #dce9a4;
+  text-align: center;
+}
+#loginform{
+  float: right;
+  background: none;
+}
+
+div.d-right div.items-center h3{
+  text-align: center;
+  color: #3f0b92;
+}
+
+
+#loginform .sub{
+  background-color: #065d64;
+  color: #ecd96b;
+  }
+  #loginform .sub:hover{
+    background-color: #04585e;
+    color: #ecd96b;
+    }
+    .signupContainer{
+      background-image: url('../assets/cyan-bike.jpg');
+    
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding-bottom: 200px;
+      
+    
+    }
+    #signupform.designform{
+      color: #ffffff;
+      text-shadow: 0 0 4px #130d0d, 0 0 5px #482fd7;
+    }
+    #signupform{
+      background: none;
+    }
+    .signupContainer h1{
+      background: none;
+      color: #f41919;
+      text-shadow: 0 0 3px #221616, 0 0 5px #583df1;
+      font-size: 65px;
+    }
+    .contactContainer{
+      background-image: url('../assets/kids-bike.jpeg');
+    
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding-bottom: 200px;
+  }
+    #contactform.designform{
+      color: #f2efef;
+      text-shadow: 0 0 3px #f4ef53, 0 0 5px #121209, 0 0 8px #7c3c60;
+    }
+    #contactform{
+      background:rgba(99, 77, 10, 0.5) ;
+      color:black;
+      
+    }
+    #id_usermsg {
+      color:black;
+    }
+    .contactContainer h1{
+      background: none;
+      color: #d7e87b;
+      text-shadow: 0 0 3px #455006, 0 0 3px #1e087a, 0 0 3px #7b67c9;
+      font-size: 65px;
+    }
+  .cartContainer{float:left;}
+  .cartBg{
+      color: rgb(200, 41, 41);
+      background-image: url('../assets/think.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding: 200px;
+      width:2500px;
+      height: 1800px;
+      margin-top: -5px;
+  
+  margin-bottom: 550px;
+    }
+/* *************** */
+
+/* Footer */
+
+
+footer {
+  position: fixed;
+    bottom:0;
+    
+    width:100%;
+    height: 240px;
+    background-color: #b6b6b0;
+}
+.container{
+    margin-top: 25px;
+    float:left;
+}
+
+.footerColor{
+    background-color: #f5d017;
+    color: #1d1710;
+}
+.icon {
+  height:25px;
+  margin-left:20px;
+  margin-top:25px;
+  margin-right:80px;
+}
+
+.iconStyle{
+  
+  float:right;
+  margin: 5px 5px;
+  height:250px;
+  margin-top: -150px;
+  margin-right: -400px;
+  margin-bottom: 250px;
+ 
+}
+#crt{
+  
+  
+  
+  margin-top: 80px;
+  
+}
+/* ---------------- */
+
+
+
+@media only screen and (-webkit-min-device-pixel-ratio: 2.75) {
+/* Home page */
+.siteNav1{
+  background: #f5d017;
+}
+.siteNav{
+    height: 210px;
+    width: 400px;
+}
+
+ul.siteNav1 li.siteNavRight {
+    float: left;
+}
+
+li a {
+    font-size: 1.4rem;
+    width: 100px;
+    text-align: center;
+    float: left;
+   
+}
+  
+div.mainContainer div.mainDesign{
+    float:left;
+    height:450px;
+    width: 400px;
+}
+
+.siteTitle h1 span {
+    font-size:8px; 
+    font-weight:200;
+    text-transform: uppercase; 
+      
+    font-family: 'Gloria Hallelujah', cursive;
+      
+    margin-left: 20px;
+    margin-right: 20px;
+    word-spacing:1px; 
+    letter-spacing:1px;
+       
+    display: grid;
+    grid-template-columns: 1fr max-content 1fr;
+    grid-template-rows: 5px 0;
+    grid-gap: 10px;
+
+}
+
+div.mainContainer div.designRight{
+  
+    background-position-x: -15em;
+    background-position-y: 5em;
+}
+/* ------------hp---------------- */
+/* footer */
+
+.container{
+  margin-top: 10px;
+
+}
+.footerColor{
+  background-color: #0f0f0f;
+  color:  #f5d017;
+  font-size: 8px;
+}
+
+.shopContainerList{
+  float: left;
+ 
+  margin:auto;
+  width:350px;
+  height:900px;
+  
+}
+.shopContainerList img{
+  width:460px;
+  height:750px;
+
+  
+}
+
+
+.galleryTitle{
+  
+  font-size: 15px;
+  height: 80px;
+  
+  margin: 0;
+  padding-top: 15px;
+  
+}
+.header {
+  background: #01063b;
+  text-align: center;
+  padding: 32px;
+}
+
+/* --------f------- */
+}

@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<main >
+    
+    {{ Error }}
+    <div class="signupContainer items-center">
+        
+        <h1 style=" padding-top: 20px;padding-bottom: 20px;">NEW USER SIGNUP</h1>
+    <form id="signupform" class="designform" action="/signup" method="POST">
+        {% csrf_token %}
+        {{ signupForm }}
+        <input class="btn btn-success sub" type="submit" value = "Sign Up">
+       
+    </form>
+   
+
+</div>
+</main>
+
+{% endblock %}

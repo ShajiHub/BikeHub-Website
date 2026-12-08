@@ -1,0 +1,51 @@
+
+{% extends "layout.html" %}
+
+{% block content %}
+
+<main class="aboutus">
+<div >
+    <div class="about" >ABOUT US</div>
+    
+    <div class="imageContainer">
+
+        <div class="leftMsg">
+            <p>Our Mission</p>
+
+            <p>Lorem ipsum dolor sit amet. In voluptatem voluptates vel veniam illo et blanditiis labore. Sed praesentium cumque et animi iste est accusantium eligendi sit molestias impedit est temporibus nostrum ea galisum odit est totam nesciunt. Nam dolorum sequi aut reiciendis provident aut eaque dolorem.
+            </p>
+
+        </div>
+
+        <div class="rightImg">
+            {% load static %}
+            <img src="{% static 'assets/gallery/17.jpg' %}" alt="aboutUsPageImg" >
+            <div class="caption TL" >Our Mission</div>
+        </div>
+
+    </div>
+
+
+    <div class="imageContainer1">
+
+        <div class="leftImg">
+             {% load static %}
+            <img src="{% static 'assets/gallery/18.jpg' %}" alt="aboutUsPageImg" >
+            <div class="caption TR" >QUALITY PRODUCTS</div>
+         </div>
+
+        <div class="rightMsg">
+                
+            <p>Quality Products</p>
+
+                    <p> Lorem ipsum dolor sit amet. In voluptatem voluptates vel veniam illo et blanditiis labore. Sed praesentium cumque et animi iste est accusantium eligendi sit molestias impedit est temporibus nostrum ea galisum odit est totam nesciunt. Nam dolorum sequi aut reiciendis provident aut eaque dolorem.
+
+                        Ab quasi iure sit perferendis architecto nam nobis quaerat ex earum expedita ut nemo error 33 earum doloribus. Est ipsum ipsum non ipsum animi est quia ducimus non impedit illum ea vitae asperiores et earum omnis. Aut voluptas porro At alias eaque sed exercitationem doloremque aut deserunt odit qui odio ut tenetur aspernatur.</p>
+
+                    
+            </div>
+
+    </div>
+</div>
+
+{% endblock %}

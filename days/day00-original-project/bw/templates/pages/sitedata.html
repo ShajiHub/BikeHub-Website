@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<main>
+   
+
+   
+    {{ Error }}
+    <div class="sitedataContainer items-center">
+        {{Message}}
+        <h1 style=" padding-top: 20px;padding-bottom: 20px;">SITE MANAGE</h1>
+    <form id="sitedataform" class="designform" enctype="multipart/form-data" action="/sitedata" method="POST">
+        {% csrf_token %}
+        {{ sitedataForm }}
+        <input class="btn btn-success sub" type="submit" value = "Add Data">
+        <a class="btn btn-danger" href="/logout" >Log Out</a>
+      
+    </form>
+   
+</main>
+
+{% endblock %}
