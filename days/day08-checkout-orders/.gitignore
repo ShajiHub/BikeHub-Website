@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local data: never commit the database, uploads or secrets
+db.sqlite3
+media/
+.env
+staticfiles/
