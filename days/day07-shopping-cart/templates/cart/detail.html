@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}BikeHub | Your cart{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Your cart</h1>
+</section>
+
+{% if cart_count %}
+  <div class="card table-wrap">
+    <table class="cart-table">
+      <thead>
+        <tr><th>Bike</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for line in cart %}
+          <tr>
+            <td>
+              <div class="cart-bike">
+                <img src="{{ line.bike.image_url }}" alt="">
+                <a href="{{ line.bike.get_absolute_url }}">{{ line.bike.name }}</a>
+              </div>
+            </td>
+            <td>£{{ line.bike.price }}</td>
+            <td>
+              <form class="qty-form" action="{% url 'cart:update' line.bike.id %}" method="post">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="{{ line.quantity }}" min="1" max="{{ line.bike.stock }}">
+                <button class="btn btn-small btn-outline" type="submit">Update</button>
+              </form>
+            </td>
+            <td><strong>£{{ line.line_total }}</strong></td>
+            <td>
+              <form action="{% url 'cart:remove' line.bike.id %}" method="post">
+                {% csrf_token %}
+                <button class="link-button danger" type="submit" aria-label="Remove {{ line.bike.name }}">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cart-summary">
+    <p>Total: <span class="price big">£{{ cart.total }}</span></p>
+    <a class="btn btn-outline" href="{% url 'shop:bike_list' %}">Keep shopping</a>
+  </div>
+{% else %}
+  <div class="card empty">
+    <p>Your cart is empty.</p>
+    <a class="btn" href="{% url 'shop:bike_list' %}">Browse bikes</a>
+  </div>
+{% endif %}
+{% endblock %}
