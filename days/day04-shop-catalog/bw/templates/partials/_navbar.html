@@ -1,0 +1,18 @@
+{% with page=request.resolver_match.url_name %}
+<header class="siteNav">
+  <nav class="navbar">
+    <a class="brand" href="{% url 'home' %}">BikeHub</a>
+    <ul class="siteNav1">
+      <li><a class="{% if page == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+      <li><a class="{% if request.resolver_match.app_name == 'shop' %}active{% endif %}" href="{% url 'shop:home' %}">Shop</a></li>
+      <li><a class="{% if page == 'gallery' %}active{% endif %}" href="{% url 'gallery' %}">Gallery</a></li>
+      <li><a class="{% if page == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+      <li><a class="{% if page == 'profile' %}active{% endif %}" href="{% url 'profile' %}">Profile</a></li>
+      <li><a class="{% if page == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+      <li class="siteNavRight"><a class="{% if page == 'login' %}active{% endif %}" href="{% url 'login' %}">Login</a></li>
+      <li><a class="{% if page == 'signup' %}active{% endif %}" href="{% url 'signup' %}">Sign Up</a></li>
+      <li><a class="cart-link {% if page == 'cart' %}active{% endif %}" href="{% url 'cart' %}">Cart</a></li>
+    </ul>
+  </nav>
+</header>
+{% endwith %}

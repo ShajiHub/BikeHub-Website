@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}BikeHub | Contact{% endblock %}
+
+{% block content %}
+<section class="contactContainer photo-bg">
+  <form id="contactform" class="designform" action="{% url 'contact' %}" method="post">
+    <h1>Contact us</h1>
+    {% csrf_token %}
+    {{ contactForm }}
+    <button class="btn btn-red" type="submit">Submit</button>
+    {% if Message %}<p class="msg msg-success">{{ Message }}</p>{% endif %}
+  </form>
+</section>
+{% endblock %}

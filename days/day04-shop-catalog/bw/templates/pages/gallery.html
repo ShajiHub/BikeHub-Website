@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}BikeHub | Gallery{% endblock %}
+
+{% block content %}
+<section id="galleryContainer">
+  <div class="header" id="myHeader">
+    <h1 class="galleryTitle">Check out your favourite bikes from our customers!</h1>
+    <button class="btngrid" onclick="one()">Full width</button>
+    <button class="btngrid" onclick="two()">Two columns</button>
+    <button class="btngrid active" onclick="four()">Four columns</button>
+  </div>
+  <div class="row">
+    <div class="columnGallery">
+      <img src="{% static 'assets/gallery/1.jpg' %}" alt="Customer bike photo 1" loading="lazy">
+      <img src="{% static 'assets/gallery/2.jpg' %}" alt="Customer bike photo 2" loading="lazy">
+      <img src="{% static 'assets/gallery/3.jpg' %}" alt="Customer bike photo 3" loading="lazy">
+      <img src="{% static 'assets/gallery/4.jpg' %}" alt="Customer bike photo 4" loading="lazy">
+      <img src="{% static 'assets/gallery/5.jpg' %}" alt="Customer bike photo 5" loading="lazy">
+      <img src="{% static 'assets/gallery/6.jpg' %}" alt="Customer bike photo 6" loading="lazy">
+      <img src="{% static 'assets/gallery/7.jpg' %}" alt="Customer bike photo 7" loading="lazy">
+    </div>
+    <div class="columnGallery">
+      <img src="{% static 'assets/gallery/8.jpg' %}" alt="Customer bike photo 8" loading="lazy">
+      <img src="{% static 'assets/gallery/9.jpg' %}" alt="Customer bike photo 9" loading="lazy">
+      <img src="{% static 'assets/gallery/10.jpg' %}" alt="Customer bike photo 10" loading="lazy">
+      <img src="{% static 'assets/gallery/11.jpg' %}" alt="Customer bike photo 11" loading="lazy">
+      <img src="{% static 'assets/gallery/12.jpg' %}" alt="Customer bike photo 12" loading="lazy">
+      <img src="{% static 'assets/gallery/13.jpg' %}" alt="Customer bike photo 13" loading="lazy">
+    </div>
+    <div class="columnGallery">
+      <img src="{% static 'assets/gallery/14.jpg' %}" alt="Customer bike photo 14" loading="lazy">
+      <img src="{% static 'assets/gallery/15.jpg' %}" alt="Customer bike photo 15" loading="lazy">
+      <img src="{% static 'assets/gallery/16.jpg' %}" alt="Customer bike photo 16" loading="lazy">
+      <img src="{% static 'assets/gallery/17.jpg' %}" alt="Customer bike photo 17" loading="lazy">
+      <img src="{% static 'assets/gallery/18.jpg' %}" alt="Customer bike photo 18" loading="lazy">
+      <img src="{% static 'assets/gallery/19.jpg' %}" alt="Customer bike photo 19" loading="lazy">
+    </div>
+    <div class="columnGallery">
+      <img src="{% static 'assets/gallery/20.jpg' %}" alt="Customer bike photo 20" loading="lazy">
+      <img src="{% static 'assets/gallery/21.jpg' %}" alt="Customer bike photo 21" loading="lazy">
+      <img src="{% static 'assets/gallery/22.jpg' %}" alt="Customer bike photo 22" loading="lazy">
+      <img src="{% static 'assets/gallery/23.jpg' %}" alt="Customer bike photo 23" loading="lazy">
+      <img src="{% static 'assets/gallery/24.jpg' %}" alt="Customer bike photo 24" loading="lazy">
+      <img src="{% static 'assets/gallery/25.jpg' %}" alt="Customer bike photo 25" loading="lazy">
+    </div>
+  </div>
+</section>
+{% endblock %}
