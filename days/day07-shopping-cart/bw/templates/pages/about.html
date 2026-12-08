@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}BikeHub | About{% endblock %}
+
+{% block content %}
+<section class="aboutus">
+  <h1 class="about">About us</h1>
+
+  <div class="imageContainer">
+    <div class="aboutText">
+      <h2>Our mission</h2>
+      <p>BikeHub started as a class project and grew into a full online shop. We want everyone to find a bike that fits their ride: little ones learning to balance, commuters on their way to work, and weekend racers chasing the next hill.</p>
+    </div>
+    <figure class="aboutImg">
+      <img src="{% static 'assets/gallery/17.jpg' %}" alt="Woman riding a road bike in the dark">
+      <figcaption class="caption">Our mission</figcaption>
+    </figure>
+  </div>
+
+  <div class="imageContainer reverse">
+    <div class="aboutText">
+      <h2>Quality products</h2>
+      <p>Every bike is checked and tuned by our mechanics before it leaves the shop. We sell trusted brands at honest prices, and we are happy to help before and after you buy.</p>
+    </div>
+    <figure class="aboutImg">
+      <img src="{% static 'assets/gallery/18.jpg' %}" alt="Cyclist training on a road bike">
+      <figcaption class="caption">Quality products</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}
