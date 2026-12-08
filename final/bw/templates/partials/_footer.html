@@ -1,0 +1,29 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h4>Store hours</h4>
+      <p>Mon to Fri: 11:30am to 7:00pm</p>
+      <p>Sat: 10:00am to 5:00pm</p>
+      <p>Sun: Closed (gone riding)</p>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <p><a href="{% url 'contact' %}">Contact us</a></p>
+      <p>Delivery and returns</p>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <p>Privacy</p>
+      <p>Terms</p>
+    </div>
+    <div>
+      <h4>Follow us</h4>
+      <div class="social">
+        <a href="https://github.com/ShajiHub"><img src="{% static 'assets/git.png' %}" alt="GitHub" width="28" height="28"></a>
+        <a href="#"><img src="{% static 'assets/twitter.png' %}" alt="Twitter" width="28" height="28"></a>
+      </div>
+    </div>
+  </div>
+  <p class="copyright">&copy; {% now "Y" %} BikeHub &middot; Shajitha &middot; Python Django project</p>
+</footer>

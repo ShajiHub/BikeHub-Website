@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | Page not found{% endblock %}
+
+{% block content %}
+<section class="product-page">
+<div class="card empty">
+  <h1>Oops, flat tyre!</h1>
+  <p>We could not find that page. It may have moved, or the link may be wrong.</p>
+  <a class="btn btn-red" href="{% url 'home' %}">Back to home</a>
+  <a class="btn btn-green" href="{% url 'shop:home' %}">Browse bikes</a>
+</div>
+</section>
+{% endblock %}

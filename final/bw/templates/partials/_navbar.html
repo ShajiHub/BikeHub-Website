@@ -1,0 +1,29 @@
+{% with page=request.resolver_match.url_name %}
+<header class="siteNav">
+  <nav class="navbar">
+    <a class="brand" href="{% url 'home' %}">BikeHub</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+    <ul class="siteNav1" id="nav-links">
+      <li><a class="{% if page == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+      <li><a class="{% if request.resolver_match.app_name == 'shop' %}active{% endif %}" href="{% url 'shop:home' %}">Shop</a></li>
+      <li><a class="{% if page == 'gallery' %}active{% endif %}" href="{% url 'gallery' %}">Gallery</a></li>
+      <li><a class="{% if page == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+      <li><a class="{% if page == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+      {% if user.is_authenticated %}
+        <li class="siteNavRight"><a class="{% if page == 'profile' %}active{% endif %}" href="{% url 'accounts:profile' %}">Hi, {{ user.first_name|default:user.username }}</a></li>
+        <li>
+          {# Logging out is a POST form in modern Django, for safety #}
+          <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button class="nav-button" type="submit">Log out</button>
+          </form>
+        </li>
+      {% else %}
+        <li class="siteNavRight"><a class="{% if page == 'login' %}active{% endif %}" href="{% url 'accounts:login' %}">Login</a></li>
+        <li><a class="{% if page == 'signup' %}active{% endif %}" href="{% url 'accounts:signup' %}">Sign Up</a></li>
+      {% endif %}
+      <li><a class="cart-link {% if request.resolver_match.app_name == 'cart' %}active{% endif %}" href="{% url 'cart:detail' %}">Cart <span class="badge" id="cart-count">{{ cart_count }}</span></a></li>
+    </ul>
+  </nav>
+</header>
+{% endwith %}

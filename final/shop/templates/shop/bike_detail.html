@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | {{ bike.name }}{% endblock %}
+
+{% block content %}
+<section class="product-page">
+  <p class="breadcrumb">
+    <a href="{% url 'shop:home' %}">Shop</a> /
+    <a href="{{ bike.category.get_absolute_url }}">{{ bike.category.name }}</a> /
+    {{ bike.name }}
+  </p>
+
+  <div class="detail">
+    <img class="detail-img" src="{{ bike.image_url }}" alt="{{ bike.name }}">
+    <div class="detail-info">
+      <p class="tag">{{ bike.category.name }}</p>
+      <h1>{{ bike.name }}</h1>
+      <p class="price big">${{ bike.price }}</p>
+      <p>{{ bike.description }}</p>
+      {% if bike.in_stock %}
+        <p class="stock in">In stock: {{ bike.stock }} available</p>
+        <form class="add-form js-add-to-cart" action="{% url 'cart:add' bike.id %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <label for="qty">Qty</label>
+          <input id="qty" type="number" name="quantity" value="1" min="1" max="{{ bike.stock }}">
+          <button class="btn btn-red" type="submit">Add to cart</button>
+        </form>
+      {% else %}
+        <p class="stock out">Out of stock</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related %}
+    <h2 class="page-title">You might also like</h2>
+    <div class="product-grid">
+      {% for bike in related %}
+        {% include "partials/_bike_card.html" %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -2,7 +2,7 @@
 
 **Goal:** look honestly at the BikeHub project we built in class, see what works, and write down what we will fix and add over the next 10 days.
 
-This folder is our original project, exactly as we left it. Only two things changed: the photos were shrunk (they were about 100 MB, now about 6 MB) and the private bits were left out (the database with real sign-ups, the `media/uploads` folder and Visual Studio's `.vs` folder).
+This folder is our original project, exactly as we left it. Only two things changed: the photos were shrunk (they were about 100 MB, now about 6 MB) and the private bits were left out (the database with real sign-ups, the `media/uploads` folder and Visual Studio's `.vs` folder). The cartoon picture on the Cart page (`think.jpg`) was also left out, because it is a copyrighted cartoon we cannot publish, so the Cart page shows a plain background here.
 
 ## What we already have
 

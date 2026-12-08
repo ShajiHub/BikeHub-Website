@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}BikeHub | Login{% endblock %}
+
+{% block content %}
+<section class="loginContainer">
+  <div class="d-left">
+    <img src="{% static 'assets/mainPageImg.jpeg' %}" alt="Bike symbol painted on a road with autumn leaves">
+  </div>
+  <div class="d-right">
+    <form id="loginform" class="designform" method="post">
+      <h1>Login</h1>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <p class="msg msg-error">Please check the login information.</p>
+      {% endif %}
+      {{ form }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-green" type="submit">Log in</button>
+      <p class="form-note">New here? <a href="{% url 'accounts:signup' %}">Create an account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}
