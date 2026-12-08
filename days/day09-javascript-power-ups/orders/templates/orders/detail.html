@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<section class="product-page">
+  <p class="breadcrumb"><a href="{% url 'accounts:profile' %}">My profile</a> / Order #{{ order.id }}</p>
+  <h1 class="page-title">Order #{{ order.id }}</h1>
+  <p class="lead">Placed on {{ order.created_at|date:"j M Y, H:i" }} &middot;
+    <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span></p>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Items</h2>
+      {% for item in order.items.all %}
+        <p class="summary-line"><span>{{ item.quantity }} x {{ item.bike.name }}</span><span>${{ item.line_total }}</span></p>
+      {% endfor %}
+      <p class="summary-line total"><span>Total</span><span>${{ order.total }}</span></p>
+    </div>
+    <div class="card">
+      <h2>Delivery to</h2>
+      <p>{{ order.full_name }}<br>{{ order.address }}<br>{{ order.city }} {{ order.postcode }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
