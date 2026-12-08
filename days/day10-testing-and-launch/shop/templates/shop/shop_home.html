@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | Shop{% endblock %}
+
+{% block content %}
+<section class="shopContainer">
+  <h1 class="page-title">Shop by category</h1>
+
+  <form class="shop-search" action="{% url 'shop:bike_list' %}" method="get">
+    <input type="search" name="q" placeholder="Search all bikes..." aria-label="Search all bikes">
+    <button class="btn btn-red" type="submit">Search</button>
+  </form>
+
+  <div class="shopGrid">
+    {% for cat in categories %}
+      <a class="shopContainerList" href="{{ cat.get_absolute_url }}">
+        <img src="{{ cat.cover_url }}" alt="{{ cat.name }} bikes">
+        <span class="desc">{{ cat.name }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

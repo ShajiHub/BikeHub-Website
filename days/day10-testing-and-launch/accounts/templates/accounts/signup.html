@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | Sign up{% endblock %}
+
+{% block content %}
+<section class="signupContainer photo-bg">
+  <form id="signupform" class="designform" method="post" novalidate>
+    <h1>New user signup</h1>
+    {% csrf_token %}
+    {{ form }}
+    <button class="btn btn-red" type="submit">Sign up</button>
+    <p class="form-note">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+  </form>
+</section>
+{% endblock %}

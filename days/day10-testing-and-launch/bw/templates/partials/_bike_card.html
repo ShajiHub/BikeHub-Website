@@ -1,0 +1,15 @@
+<article class="productcard">
+  <a href="{{ bike.get_absolute_url }}"><img src="{{ bike.image_url }}" alt="{{ bike.name }}" loading="lazy"></a>
+  <p class="tag">{{ bike.category.name }}</p>
+  <h2><a href="{{ bike.get_absolute_url }}">{{ bike.name }}</a></h2>
+  <p class="price">${{ bike.price }}</p>
+  {% if bike.in_stock %}
+    <form class="js-add-to-cart" action="{% url 'cart:add' bike.id %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button type="submit">Add to Cart</button>
+    </form>
+  {% else %}
+    <p class="stock out">Out of stock</p>
+  {% endif %}
+</article>
