@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}BikeHub | Shop{% endblock %}
+
+{% block content %}
+<section class="shopContainer">
+  <h1 class="page-title">Shop by category</h1>
+  <div class="shopGrid">
+    <a class="shopContainerList" href="{% url 'kidsbike' %}">
+      <img src="{% static 'assets/kids-bike.jpg' %}" alt="Boy riding a kids bike">
+      <span class="desc">Kid's Bikes</span>
+    </a>
+    <a class="shopContainerList" href="{% url 'womensbike' %}">
+      <img src="{% static 'assets/women-bike.jpg' %}" alt="Woman with a yellow city bike">
+      <span class="desc">Women's Bikes</span>
+    </a>
+    <a class="shopContainerList" href="{% url 'mensbike' %}">
+      <img src="{% static 'assets/mens-bike.jpg' %}" alt="Two men with road bikes">
+      <span class="desc">Men's Bikes</span>
+    </a>
+    <a class="shopContainerList" href="{% url 'sportsbike' %}">
+      <img src="{% static 'assets/sports-bike.jpeg' %}" alt="Cyclist on a racing bike">
+      <span class="desc">Sports Bikes</span>
+    </a>
+    <a class="shopContainerList" href="{% url 'accessories' %}">
+      <img src="{% static 'assets/cyan-bike.jpg' %}" alt="Close up of a bike wheel">
+      <span class="desc">Cycling Accessories</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

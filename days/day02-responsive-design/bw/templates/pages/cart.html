@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | Cart{% endblock %}
+
+{% block content %}
+<section class="cartContainer">
+  <div class="card empty">
+    <h1>Your cart is empty</h1>
+    <p>Still thinking? Take your time, the bikes are waiting.</p>
+    <a class="btn btn-red" href="{% url 'shop' %}">Browse bikes</a>
+  </div>
+</section>
+{% endblock %}

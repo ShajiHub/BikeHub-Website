@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}BikeHub | Home{% endblock %}
+
+{% block content %}
+<section class="mainContainer">
+  <div class="mainDesign designLeft">
+    <div class="siteTitle">
+      <h1>BikeHub</h1>
+      <p class="tagline">Enjoy your ride with our bikes</p>
+    </div>
+  </div>
+  <div class="mainDesign designRight">
+    <div class="shopTitle">
+      <h2>In stock now!</h2>
+      <p>Your favourite bikes</p>
+      <a class="btn btn-red" href="{% url 'shop' %}">Shop now</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature"><h3>Quality checked</h3><p>Every bike is tuned and safety checked before it leaves our shop.</p></div>
+  <div class="feature"><h3>Free delivery</h3><p>Free delivery on every bike order, straight to your door.</p></div>
+  <div class="feature"><h3>30 day returns</h3><p>Not the right fit? Send it back within 30 days.</p></div>
+</section>
+{% endblock %}

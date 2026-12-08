@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | Site manage{% endblock %}
+
+{% block content %}
+<section class="sitedataContainer">
+  <form id="sitedataform" class="designform" enctype="multipart/form-data" action="{% url 'sitedata' %}" method="post">
+    <h1>Site manage</h1>
+    {% csrf_token %}
+    {% if Message %}<p class="msg msg-success">{{ Message }}</p>{% endif %}
+    {{ sitedataForm }}
+    <button class="btn btn-green" type="submit">Add data</button>
+    <a class="btn btn-red" href="{% url 'logout' %}">Log out</a>
+  </form>
+</section>
+{% endblock %}

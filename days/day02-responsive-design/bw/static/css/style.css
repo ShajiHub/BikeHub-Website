@@ -1,0 +1,545 @@
+/* =========================================================
+   BikeHub stylesheet
+   Day 2: the original look (yellow, red, navy, cream and the
+   three fun fonts), rebuilt so it works on every screen size.
+   ========================================================= */
+
+/* 1. Our colours, taken from the original style.css.
+      Change one here and it changes everywhere. */
+:root {
+  --yellow: #f5d017;
+  --ink: #1d1710;
+  --cream: #f9f9e3;
+  --red: #c50000;
+  --red-dark: #920b0b;
+  --navy: #1b226e;
+  --navy-2: #404b76;
+  --green: #4f806f;
+  --green-dark: #065d64;
+  --blue: #3f74cf;
+  --white: #ffffff;
+  --muted: #5b5548;
+  --border: #e4e0c5;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(29, 23, 16, 0.15);
+
+  --font-title: "Rubik Glitch", Impact, sans-serif;
+  --font-marker: "Permanent Marker", "Comic Sans MS", cursive;
+  --font-hand: "Gloria Hallelujah", "Comic Sans MS", cursive;
+  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. Base. Before, "html, *" gave EVERY element a cream background,
+      which is why so many rules needed "background: none". */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--red-dark); }
+
+h1, h2, h3 { line-height: 1.2; }
+
+.page-title {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+/* 3. Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: none;
+  border-radius: 6px;
+  font: 600 1rem var(--font-body);
+  color: var(--white);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-red { background: var(--red-dark); }
+.btn-green { background: var(--green-dark); color: #ecd96b; }
+.btn-small { padding: 0.45rem 1rem; font-size: 0.9rem; }
+
+/* 4. Navbar: flexbox instead of floats */
+.siteNav { background: #333; position: sticky; top: 0; z-index: 20; }
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.brand {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--yellow);
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+
+.siteNav1 {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.siteNav1 a {
+  display: block;
+  padding: 1.3rem 1rem;
+  color: var(--ink);
+  background: var(--yellow);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.siteNav1 a:hover { background: #a1adc7; }
+.siteNav1 a.active { background: #879be1; }
+
+/* margin-left: auto pushes Login, Sign Up and Cart to the right */
+.siteNavRight { margin-left: auto; }
+
+/* 5. Home page hero (mainContainer) */
+.mainContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #0b0c0e;
+}
+
+.mainDesign {
+  min-width: 0;            /* lets a grid column shrink on small screens */
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 3px solid #3d6678;
+  border-right: 3px solid var(--yellow);
+}
+
+.designLeft {
+  background: var(--navy-2);
+  box-shadow: inset 0 0 0 40px #9e1e1e;
+  padding: 3rem 2rem;
+}
+
+.designRight {
+  background: url("../assets/bike.jpg") center / cover no-repeat;
+  align-items: flex-start;
+  padding-top: 3rem;
+}
+
+.siteTitle {
+  background: #e9eeef;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: inset 0 0 0 12px var(--navy-2);
+  width: 100%;
+}
+.siteTitle h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  /* the title sits in HALF the screen, so it grows with half the width */
+  font-size: clamp(2.5rem, calc(9vw - 2.5rem), 6rem);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--red-dark);
+}
+
+/* The tagline with a line on each side (the original grid trick) */
+.tagline {
+  display: grid;
+  grid-template-columns: 1fr max-content 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 0;
+  font-family: var(--font-hand);
+  font-size: clamp(0.7rem, calc(1.6vw - 0.3rem), 1.1rem);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #e91b41;
+}
+.tagline::before,
+.tagline::after {
+  content: "";
+  border-top: 3px solid #d91c1c;
+  border-bottom: 3px solid var(--blue);
+  height: 8px;
+}
+
+.shopTitle {
+  text-align: center;
+  background: rgba(249, 249, 227, 0.88);
+  padding: 1.5rem 2.5rem;
+  border-radius: var(--radius);
+}
+.shopTitle h2 {
+  margin: 0;
+  font-family: Cambria, Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.shopTitle p {
+  margin: 0.3rem 0 1rem;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #2364c4;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  padding: 2rem 1.5rem;
+}
+.feature {
+  background: var(--white);
+  border-top: 5px solid var(--yellow);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+}
+.feature h3 { margin-top: 0; font-family: var(--font-marker); font-weight: 400; color: var(--red-dark); }
+
+/* 6. Shop: category tiles */
+.shopContainer { background: var(--green); padding: 2rem 1.5rem 3rem; }
+.shopContainer .page-title { color: var(--yellow); }
+
+.shopGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.shopContainerList {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 3px solid #3d6678;
+  border-right: 3px solid var(--yellow);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.shopContainerList:hover { transform: translateY(-5px); }
+.shopContainerList img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+.desc {
+  flex: 1;                 /* fills the tile, so every tile has the same height */
+  display: grid;
+  place-items: center;
+  padding: 0.9rem;
+  text-align: center;
+  font-family: var(--font-marker);
+  font-size: 1.4rem;
+  color: #d6bd32;
+  background: #121817;
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+}
+.shopContainerList:hover .desc { background: #256e62; }
+
+/* 7. Product cards (kidsbike, womensbike ...) */
+.product-page { padding: 2rem 1.5rem 3rem; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.productcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.productcard img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.productcard h2 { font-size: 1.2rem; margin: 0.8rem 0 0.2rem; }
+.productcard p { margin: 0.2rem 1rem; }
+.price { color: var(--muted); font-size: 1.3rem; font-weight: 700; }
+
+.productcard button {
+  margin-top: auto;
+  border: none;
+  padding: 0.8rem;
+  color: var(--white);
+  background: #000;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.productcard button:hover { opacity: 0.75; }
+
+/* 8. Gallery (the W3Schools-style image grid from the original) */
+#galleryContainer { background: var(--navy); padding-bottom: 1rem; }
+
+.header {
+  background: #01063b;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.galleryTitle {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 600;
+  color: rgb(235, 227, 119);
+}
+
+.btngrid {
+  margin: 0.3rem;
+  border: none;
+  padding: 0.6rem 1rem;
+  background: var(--yellow);
+  color: rgb(133, 27, 27);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btngrid:hover { background: #ddd; }
+.btngrid.active { background: #666; color: var(--white); }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+.columnGallery {
+  flex: 25%;
+  max-width: 100%;
+  padding: 0 4px;
+}
+.columnGallery img { margin-top: 8px; width: 100%; }
+
+/* 9. About us */
+.aboutus { background: var(--green); padding: 2rem 1.5rem 3rem; color: #dce9a4; }
+
+.about {
+  text-align: center;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  color: var(--white);
+  margin: 0 0 2rem;
+}
+
+.imageContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+}
+/* Every second row puts the picture on the left */
+.imageContainer.reverse .aboutImg { order: -1; }
+
+.aboutText h2 { font-family: var(--font-marker); font-weight: 400; color: var(--yellow); font-size: 2rem; margin-top: 0; }
+.aboutText p { font-size: 1.15rem; }
+
+.aboutImg { position: relative; margin: 0; }
+.aboutImg img {
+  width: 100%;
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+  box-shadow: var(--shadow);
+}
+.caption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--yellow);
+  border-top: 3px solid #c4c408;
+  border-bottom: 3px solid #0818c4;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* 10. Forms (contact, login, signup, site manage) */
+.photo-bg {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1rem;
+  background-size: cover;
+  background-position: center;
+}
+.contactContainer { background-image: url("../assets/kids-bike.jpeg"); }
+.signupContainer { background-image: url("../assets/cyan-bike.jpg"); }
+.sitedataContainer { display: grid; place-items: center; padding: 3rem 1rem; }
+
+.designform {
+  width: min(560px, 100%);
+  background: rgba(249, 249, 227, 0.94);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.designform h1 {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: var(--red-dark);
+}
+
+/* Django draws each field as <div><label>...</label><input></div> */
+.designform div { display: flex; flex-direction: column; gap: 0.3rem; }
+.designform label { font-weight: 600; font-family: Cambria, Georgia, serif; font-size: 1.05rem; }
+.designform input,
+.designform textarea,
+.designform select {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #b7b1a9;
+  border-radius: 8px;
+  font: 1rem var(--font-body);
+  background: var(--white);
+  color: var(--ink);
+}
+.designform input:focus,
+.designform textarea:focus { outline: 3px solid var(--yellow); border-color: var(--ink); }
+.designform .errorlist { color: var(--red); margin: 0; padding-left: 1.2rem; }
+.form-note { text-align: center; margin: 0; }
+
+.msg { margin: 0; padding: 0.7rem 1rem; border-radius: 8px; font-weight: 600; }
+.msg-success { background: #dcfce7; color: #166534; }
+.msg-error { background: #fee2e2; color: #991b1b; }
+
+/* Login: photo on the left, form on the right */
+.loginContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+}
+.d-left img { width: 100%; height: 100%; object-fit: cover; }
+.d-right { display: grid; place-items: center; padding: 2rem 1rem; }
+.d-right h1 { color: rgb(6, 128, 38); }
+
+/* 11. Profile and cart */
+.profile-page,
+.cartContainer { display: grid; place-items: center; padding: 3rem 1rem; }
+.profile-page .card,
+.empty { text-align: center; max-width: 560px; }
+.profile-page h1,
+.empty h1 { font-family: var(--font-marker); font-weight: 400; margin-top: 0; }
+
+/* 12. Footer: back in the normal page flow.
+       It used to be position: fixed, so it covered the bottom 240px of every page. */
+.site-footer { background: var(--yellow); color: var(--ink); padding: 2rem 1.5rem 1rem; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.site-footer h4 { margin: 0 0 0.6rem; text-transform: uppercase; letter-spacing: 1px; }
+.site-footer p { margin: 0.2rem 0; }
+.site-footer a { color: var(--ink); }
+.social { display: flex; gap: 1rem; }
+.copyright { text-align: center; margin-top: 1.5rem !important; font-size: 0.9rem; }
+
+/* =========================================================
+   13. Media queries: one design that fits every screen.
+
+   The old file used:
+     @media only screen and (-webkit-min-device-pixel-ratio: 2.75)
+   That asks "how sharp is the screen?", not "how wide is it?".
+   Many phones have a ratio of 2 or 3, and a 4K laptop can too,
+   so the phone styles hit the wrong devices.
+   Now we ask about the WIDTH, from big to small.
+   ========================================================= */
+
+/* Laptops and big tablets (1024px and narrower) */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .columnGallery { flex: 50%; }           /* 4 gallery columns become 2 */
+  .siteNav1 a { padding: 1rem 0.75rem; }
+}
+
+/* Only between 769px and 1024px: the hero is still two halves side by side,
+   so each half is narrow. "min-width AND max-width" makes a RANGE. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .designLeft { box-shadow: inset 0 0 0 24px #9e1e1e; padding: 2rem 1rem; }
+  .siteTitle { padding: 1.2rem 0.6rem; }
+  .siteTitle h1 { font-size: 4.6vw; letter-spacing: 2px; }
+  .tagline { font-size: 1.2vw; letter-spacing: 1px; gap: 0.4rem; }
+}
+
+/* Tablets (768px and narrower) */
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; align-items: stretch; padding: 0; }
+  .brand { text-align: center; }
+  .siteNav1 { justify-content: center; }
+  .siteNavRight { margin-left: 0; }
+
+  .mainContainer,
+  .imageContainer,
+  .loginContainer { grid-template-columns: 1fr; }   /* side by side becomes stacked */
+  .imageContainer.reverse .aboutImg { order: 0; }
+  .mainDesign { min-height: 45vh; }
+  .siteTitle h1 { font-size: clamp(2.6rem, 11vw, 5rem); }   /* stacked: the title has the full width again */
+  .tagline { font-size: clamp(0.75rem, 2.2vw, 1.1rem); }
+  .d-left img { max-height: 320px; }
+
+  .features { grid-template-columns: 1fr; }
+}
+
+/* Phones (480px and narrower) */
+@media (max-width: 480px) {
+  .siteNav1 { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .siteNav1 a { padding: 0.8rem 0.3rem; text-align: center; font-size: 0.9rem; }
+
+  .mainContainer { padding: 0.75rem; }
+  .designLeft { box-shadow: inset 0 0 0 16px #9e1e1e; padding: 2rem 1.2rem; }
+  .siteTitle { padding: 1.2rem 0.6rem; }
+  .tagline { letter-spacing: 1px; gap: 0.5rem; }
+
+  .columnGallery { flex: 100%; }          /* 1 gallery column */
+  .btngrid { width: 100%; }
+
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .social { justify-content: center; }
+  .designform { padding: 1.4rem; }
+}
