@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}BikeHub | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Find the bike that fits <span>your ride</span></h1>
+    <p>Kids bikes, city bikes, mountain bikes and the gear to go with them. All in one hub.</p>
+    <a class="btn" href="{% url 'pages:about' %}">Learn about us</a>
+  </div>
+  <img class="hero-img" src="{% static 'img/hero-bike.svg' %}" alt="Illustration of a bike">
+</section>
+
+<section>
+  <h2>Featured bikes</h2>
+  <div class="grid">
+    {% for bike in featured %}
+      {% include "partials/_bike_card.html" %}
+    {% empty %}
+      <p>No featured bikes yet. Run <code>python manage.py seed_bikes</code>.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="features">
+  <div class="card feature">
+    <h3>Quality checked</h3>
+    <p>Every bike is tuned and safety checked before it leaves our shop.</p>
+  </div>
+  <div class="card feature">
+    <h3>Free delivery</h3>
+    <p>Free delivery on every bike order, straight to your door.</p>
+  </div>
+  <div class="card feature">
+    <h3>30 day returns</h3>
+    <p>Not the right fit? Send it back within 30 days.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,173 @@
+/* =========================================================
+   BikeHub stylesheet
+   Day 2: colours, layout, navbar, hero, cards, footer
+   ========================================================= */
+
+/* 1. Design tokens: change a colour here and it changes everywhere */
+:root {
+  --dark: #0f172a;
+  --dark-2: #1e293b;
+  --text: #1f2937;
+  --muted: #64748b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --accent: #f97316;
+  --accent-dark: #ea580c;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; padding-block: 2rem; }
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent-dark); }
+
+h1, h2, h3 { line-height: 1.2; color: var(--dark); }
+
+.container { width: min(1100px, 92%); margin-inline: auto; }
+
+/* 3. Buttons */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--accent-dark); border: 2px solid var(--accent); }
+.btn-outline:hover { background: var(--accent); color: #fff; }
+.btn-small { padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+
+/* 4. Navbar */
+.site-header { background: var(--dark); position: sticky; top: 0; z-index: 10; }
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.8rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.brand-name span { color: var(--accent); }
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
+.nav-links a:hover { color: var(--accent); }
+
+/* 5. Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 2rem;
+}
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 1rem; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 1.15rem; color: var(--muted); }
+
+/* 6. Cards and simple layouts */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.feature h3 { margin-top: 0; color: var(--accent-dark); }
+
+.page-header { margin-bottom: 1.5rem; }
+.page-header h1 { margin-bottom: 0.3rem; }
+.page-header p { color: var(--muted); margin-top: 0; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+
+.tick-list { list-style: none; padding: 0; }
+.tick-list li::before { content: "✓ "; color: var(--success); font-weight: 700; }
+
+/* 7. Footer */
+.site-footer { background: var(--dark); color: #cbd5e1; padding-block: 1.2rem; font-size: 0.9rem; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.footer-inner p { margin: 0; }
+
+/* 8. Responsive: stack columns on small screens */
+@media (max-width: 760px) {
+  .hero, .two-col { grid-template-columns: 1fr; }
+  .navbar { flex-wrap: wrap; }
+  .nav-links { gap: 0.8rem; flex-wrap: wrap; }
+}
+
+/* =========================================================
+   Day 3: product grid and bike cards
+   ========================================================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+
+.bike-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
+.bike-card:hover { transform: translateY(-4px); }
+.bike-card img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
+.bike-card-body { padding: 1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.bike-card h3 { margin: 0; font-size: 1.1rem; }
+.bike-card a { color: inherit; text-decoration: none; }
+
+.tag {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.price { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--accent-dark); }
