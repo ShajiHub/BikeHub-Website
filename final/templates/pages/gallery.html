@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}BikeHub | Gallery{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Gallery</h1>
+  <p>Click any picture to see it bigger. Use the arrow keys to move, Esc to close.</p>
+</section>
+
+<div class="gallery">
+  {% for bike in bikes %}
+    <figure class="gallery-item">
+      <img src="{{ bike.image_url }}" alt="{{ bike.name }}" data-caption="{{ bike.name }} &middot; £{{ bike.price }}" loading="lazy">
+      <figcaption>{{ bike.name }}</figcaption>
+    </figure>
+  {% endfor %}
+</div>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <button class="lightbox-prev" aria-label="Previous">&#8249;</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-next" aria-label="Next">&#8250;</button>
+</div>
+{% endblock %}

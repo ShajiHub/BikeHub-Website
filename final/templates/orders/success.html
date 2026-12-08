@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}BikeHub | Thank you{% endblock %}
+
+{% block content %}
+<div class="card empty">
+  <h1>Thank you, {{ order.full_name }}!</h1>
+  <p>Your order <strong>#{{ order.id }}</strong> has been placed. We will email {{ order.email }} when it ships.</p>
+  <a class="btn" href="{% url 'orders:detail' order.id %}">View order</a>
+  <a class="btn btn-outline" href="{% url 'shop:bike_list' %}">Keep shopping</a>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}BikeHub | Sign up{% endblock %}
+
+{% block content %}
+<div class="auth-box">
+  <form class="card form" method="post" novalidate>
+    <h1>Create your account</h1>
+    {% csrf_token %}
+    {% for field in form %}
+      {% include "partials/_form_field.html" %}
+    {% endfor %}
+    <button class="btn" type="submit">Sign up</button>
+    <p class="muted">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+  </form>
+</div>
+{% endblock %}
