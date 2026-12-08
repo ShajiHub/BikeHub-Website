@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}BikeHub | Checkout{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Checkout</h1>
+  <p>Where should we deliver your order?</p>
+</section>
+
+<div class="two-col">
+  <form class="card form" method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      {% include "partials/_form_field.html" %}
+    {% endfor %}
+    <button class="btn" type="submit">Place order</button>
+    <p class="muted">This is a demo shop: no real payment is taken.</p>
+  </form>
+
+  <div class="card">
+    <h2>Order summary</h2>
+    {% for line in cart %}
+      <p class="summary-line"><span>{{ line.quantity }} x {{ line.bike.name }}</span><span>£{{ line.line_total }}</span></p>
+    {% endfor %}
+    <p class="summary-line total"><span>Total</span><span>£{{ cart.total }}</span></p>
+  </div>
+</div>
+{% endblock %}
