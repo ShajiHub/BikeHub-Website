@@ -1,0 +1,7 @@
+<article class="productcard">
+  <img src="{{ bike.image_url }}" alt="{{ bike.name }}" loading="lazy">
+  <p class="tag">{{ bike.category.name }}</p>
+  <h2>{{ bike.name }}</h2>
+  <p class="price">${{ bike.price }}</p>
+  {% if not bike.in_stock %}<p class="stock out">Out of stock</p>{% endif %}
+</article>

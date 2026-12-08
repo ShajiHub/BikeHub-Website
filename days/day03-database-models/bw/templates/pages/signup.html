@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}BikeHub | Sign up{% endblock %}
+
+{% block content %}
+<section class="signupContainer photo-bg">
+  <form id="signupform" class="designform" action="{% url 'signup' %}" method="post">
+    <h1>New user signup</h1>
+    {% csrf_token %}
+    {% if Error %}<p class="msg msg-error">{{ Error }}</p>{% endif %}
+    {{ signupForm }}
+    <button class="btn btn-red" type="submit">Sign up</button>
+    <p class="form-note">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+  </form>
+</section>
+{% endblock %}
