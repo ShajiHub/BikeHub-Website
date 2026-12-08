@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}BikeHub | My profile{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+  <div class="profile-grid">
+    <div class="card">
+      <h1>Welcome {{ user.first_name|default:user.username }}</h1>
+      <p>Your email: <strong>{{ user.email }}</strong></p>
+      <p class="muted">Member since {{ user.date_joined|date:"j M Y" }}</p>
+      <form action="{% url 'accounts:logout' %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-red" type="submit">Log out</button>
+      </form>
+    </div>
+
+    <form class="designform" method="post">
+      <h2>My details</h2>
+      {% csrf_token %}
+      {{ form }}
+      <button class="btn btn-green" type="submit">Save changes</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
